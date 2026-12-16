@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Welcome</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .welcome-box {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #198754;
+        }
+
+        p {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="welcome-box">
+        <h1>🎉 Welcome!</h1>
+        <h2 id="studentName">Student</h2>
+        <p>Your login was successful.</p>
+        <p>You have successfully logged in to the Student Portal.</p>
+    </div>
+
+    <script>
+        const username = sessionStorage.getItem("studentUsername");
+
+        if (!username) {
+            window.location.href = "/";
+        } else {
+            document.getElementById("studentName").innerText =
+                "Welcome, " + username + "!";
+        }
+    </script>
+
+</body>
+</html>
