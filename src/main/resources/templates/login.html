@@ -1,7 +1,8 @@
 \<!DOCTYPE html>
 
-\<html xmlns\:th="[http://www.thymeleaf.org](http://www.thymeleaf.org)"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Student Login | Future Campus\</title>
+\<html xmlns\:th="[http://www.thymeleaf.org](http://www.thymeleaf.org)"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Student Login Portal\</title>
 
+```
 <style>
     * {
         margin: 0;
@@ -15,220 +16,131 @@
         justify-content: center;
         align-items: center;
         font-family: 'Segoe UI', Arial, sans-serif;
-        background: #050816;
-        overflow: hidden;
-        color: white;
-    }
-
-    /* Animated background */
-    .background {
-        position: fixed;
-        inset: 0;
         background:
-            radial-gradient(circle at 20% 30%, #142c68 0%, transparent 35%),
-            radial-gradient(circle at 80% 70%, #4c176d 0%, transparent 35%),
-            linear-gradient(135deg, #050816, #101b3d, #080816);
-        background-size: 200% 200%;
-        animation: backgroundMove 12s ease infinite;
+            linear-gradient(120deg, rgba(3,10,30,.85), rgba(10,25,65,.65)),
+            url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        color: white;
+        padding: 20px;
     }
 
-    @keyframes backgroundMove {
-        0%, 100% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
-    }
-
-    /* Floating glowing circles */
-    .orb {
-        position: fixed;
-        border-radius: 50%;
-        filter: blur(2px);
-        opacity: 0.5;
-        animation: float 8s ease-in-out infinite;
-    }
-
-    .orb.one {
-        width: 220px;
-        height: 220px;
-        background: #176bff;
-        top: 8%;
-        left: 12%;
-        box-shadow: 0 0 100px #176bff;
-    }
-
-    .orb.two {
-        width: 180px;
-        height: 180px;
-        background: #b02cff;
-        bottom: 10%;
-        right: 12%;
-        box-shadow: 0 0 100px #b02cff;
-        animation-delay: 2s;
-    }
-
-    .orb.three {
-        width: 90px;
-        height: 90px;
-        background: #00eaff;
-        top: 65%;
-        left: 20%;
-        box-shadow: 0 0 80px #00eaff;
-        animation-delay: 4s;
-    }
-
-    @keyframes float {
-        0%, 100% { transform: translateY(0) scale(1); }
-        50% { transform: translateY(-35px) scale(1.12); }
-    }
-
-    /* Login card */
     .login-card {
-        position: relative;
-        z-index: 2;
         width: 390px;
-        padding: 45px 38px;
+        padding: 40px 35px;
         border-radius: 25px;
-        background: rgba(255, 255, 255, 0.07);
-        backdrop-filter: blur(25px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow:
-            0 25px 80px rgba(0, 0, 0, 0.5),
-            0 0 35px rgba(0, 174, 255, 0.12);
-        animation: cardEntrance 1s ease;
+        background: rgba(255,255,255,.10);
+        backdrop-filter: blur(22px);
+        border: 1px solid rgba(255,255,255,.25);
+        box-shadow: 0 25px 80px rgba(0,0,0,.5);
+        animation: appear 1s ease;
     }
 
-    @keyframes cardEntrance {
+    @keyframes appear {
         from {
             opacity: 0;
-            transform: translateY(50px) scale(0.9);
+            transform: translateY(40px);
         }
         to {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translateY(0);
         }
     }
 
-    /* Logo */
     .logo {
-        width: 75px;
-        height: 75px;
+        width: 85px;
+        height: 85px;
         margin: auto;
         display: flex;
-        align-items: center;
         justify-content: center;
-        border-radius: 22px;
-        font-size: 38px;
-        background: linear-gradient(135deg, #00d4ff, #7655ff);
-        box-shadow: 0 0 35px rgba(0, 212, 255, 0.5);
-        animation: logoPulse 3s infinite;
+        align-items: center;
+        border-radius: 25px;
+        background: linear-gradient(135deg,#00c6ff,#7655ff);
+        box-shadow: 0 0 35px #00c6ff88;
+        font-size: 43px;
+        animation: glow 3s infinite alternate;
     }
 
-    @keyframes logoPulse {
-        0%, 100% { box-shadow: 0 0 20px #00d4ff; }
-        50% { box-shadow: 0 0 45px #7655ff; }
+    @keyframes glow {
+        from { box-shadow: 0 0 15px #00c6ff; }
+        to { box-shadow: 0 0 45px #7655ff; }
     }
 
     h1 {
         text-align: center;
         margin-top: 22px;
-        font-size: 29px;
-        letter-spacing: 1px;
+        font-size: 30px;
     }
 
     .subtitle {
         text-align: center;
-        margin-top: 10px;
-        margin-bottom: 35px;
-        color: #aebcda;
+        margin: 10px 0 30px;
+        color: #d1ddf5;
         font-size: 14px;
     }
 
-    /* Input fields */
     .input-group {
-        margin-bottom: 23px;
+        margin-bottom: 22px;
     }
 
     label {
         display: block;
         margin-bottom: 9px;
         font-size: 13px;
-        color: #dce8ff;
     }
 
     input {
         width: 100%;
         padding: 15px;
-        border: 1px solid rgba(255,255,255,0.18);
+        border: 1px solid rgba(255,255,255,.25);
         border-radius: 12px;
         outline: none;
-        background: rgba(255,255,255,0.08);
+        background: rgba(255,255,255,.12);
         color: white;
         font-size: 14px;
-        transition: 0.3s;
     }
 
     input::placeholder {
-        color: #8291b4;
+        color: #c0cce0;
     }
 
     input:focus {
         border-color: #00d4ff;
-        box-shadow: 0 0 18px rgba(0,212,255,0.25);
-        background: rgba(255,255,255,0.12);
+        box-shadow: 0 0 18px #00d4ff55;
     }
 
-    /* Login button */
     button {
         width: 100%;
         padding: 16px;
         margin-top: 8px;
         border: none;
         border-radius: 12px;
-        background: linear-gradient(110deg, #00c6ff, #6255ff, #b02cff);
-        background-size: 200% 200%;
+        background: linear-gradient(110deg,#00c6ff,#6255ff,#b02cff);
         color: white;
         font-size: 16px;
         font-weight: bold;
         letter-spacing: 1px;
         cursor: pointer;
-        transition: 0.3s;
-        animation: buttonGlow 4s infinite;
-    }
-
-    @keyframes buttonGlow {
-        0%, 100% { background-position: 0% 50%; }
-        50% { background-position: 100% 50%; }
+        transition: .3s;
     }
 
     button:hover {
         transform: translateY(-4px);
-        box-shadow: 0 12px 30px rgba(0, 174, 255, 0.4);
-    }
-
-    button:active {
-        transform: scale(0.97);
+        box-shadow: 0 12px 30px #00c6ff66;
     }
 
     .footer {
         text-align: center;
         margin-top: 28px;
         font-size: 12px;
-        color: #8d9cbd;
+        color: #d0d9ec;
     }
 
-    @media (max-width: 450px) {
+    @media(max-width:450px) {
         .login-card {
-            width: calc(100% - 35px);
-            padding: 35px 25px;
-        }
-
-        .orb.one {
-            width: 130px;
-            height: 130px;
-        }
-
-        .orb.two {
-            width: 120px;
-            height: 120px;
+            width: 100%;
+            padding: 30px 25px;
         }
     }
 </style>
@@ -238,54 +150,45 @@
 
 \<body>
 
+\<div class="login-card">
+
 ```
-<div class="background"></div>
+<div class="logo">🎓</div>
 
-<div class="orb one"></div>
-<div class="orb two"></div>
-<div class="orb three"></div>
+<h1>Welcome Back</h1>
 
-<div class="login-card">
+<p class="subtitle">Your Future Starts Here</p>
 
-    <div class="logo">🎓</div>
+<form th:action="@{/login}" method="post">
 
-    <h1>Welcome Back</h1>
-
-    <p class="subtitle">
-        Student Login Portal
-    </p>
-
-    <form th:action="@{/login}" method="post">
-
-        <div class="input-group">
-            <label for="username">Username</label>
-            <input
-                type="text"
-                id="username"
-                name="username"
-                placeholder="Enter your username"
-                required>
-        </div>
-
-        <div class="input-group">
-            <label for="password">Password</label>
-            <input
-                type="password"
-                id="password"
-                name="password"
-                placeholder="Enter your password"
-                required>
-        </div>
-
-        <button type="submit">LOGIN NOW →</button>
-
-    </form>
-
-    <div class="footer">
-        © 2026 Student Login System | All Rights Reserved
+    <div class="input-group">
+        <label for="username">Username</label>
+        <input type="text"
+               id="username"
+               name="username"
+               placeholder="Enter your username"
+               required>
     </div>
 
+    <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password"
+               id="password"
+               name="password"
+               placeholder="Enter your password"
+               required>
+    </div>
+
+    <button type="submit">LOGIN NOW →</button>
+
+</form>
+
+<div class="footer">
+    © 2026 Student Login System | All Rights Reserved
 </div>
+```
 
+\</div>
 
-\</body> \</html>
+\</body>
+\</html>
