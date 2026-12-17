@@ -1,194 +1,535 @@
-\<!DOCTYPE html>
 
-\<html xmlns\:th="[http://www.thymeleaf.org](http://www.thymeleaf.org)"> \<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">     \<title>Student Login Portal\</title>
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-```
-<style>
-    * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
-    }
+    <title>Student Portal | Login</title>
 
-    body {
-        min-height: 100vh;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        font-family: 'Segoe UI', Arial, sans-serif;
-        background:
-            linear-gradient(120deg, rgba(3,10,30,.85), rgba(10,25,65,.65)),
-            url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920');
-        background-size: cover;
-        background-position: center;
-        background-attachment: fixed;
-        color: white;
-        padding: 20px;
-    }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    .login-card {
-        width: 390px;
-        padding: 40px 35px;
-        border-radius: 25px;
-        background: rgba(255,255,255,.10);
-        backdrop-filter: blur(22px);
-        border: 1px solid rgba(255,255,255,.25);
-        box-shadow: 0 25px 80px rgba(0,0,0,.5);
-        animation: appear 1s ease;
-    }
-
-    @keyframes appear {
-        from {
-            opacity: 0;
-            transform: translateY(40px);
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        to {
-            opacity: 1;
-            transform: translateY(0);
+
+        body {
+            min-height: 100vh;
+            font-family: 'DM Sans', sans-serif;
+            background: #080d20;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 30px;
+            color: white;
         }
-    }
 
-    .logo {
-        width: 85px;
-        height: 85px;
-        margin: auto;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border-radius: 25px;
-        background: linear-gradient(135deg,#00c6ff,#7655ff);
-        box-shadow: 0 0 35px #00c6ff88;
-        font-size: 43px;
-        animation: glow 3s infinite alternate;
-    }
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -1;
+        }
 
-    @keyframes glow {
-        from { box-shadow: 0 0 15px #00c6ff; }
-        to { box-shadow: 0 0 45px #7655ff; }
-    }
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(2px);
+            animation: float 8s infinite alternate ease-in-out;
+        }
 
-    h1 {
-        text-align: center;
-        margin-top: 22px;
-        font-size: 30px;
-    }
+        .orb-one {
+            width: 450px;
+            height: 450px;
+            background: #4934d4;
+            top: -180px;
+            left: -120px;
+            opacity: 0.55;
+        }
 
-    .subtitle {
-        text-align: center;
-        margin: 10px 0 30px;
-        color: #d1ddf5;
-        font-size: 14px;
-    }
+        .orb-two {
+            width: 400px;
+            height: 400px;
+            background: #087fbd;
+            bottom: -180px;
+            right: -100px;
+            opacity: 0.45;
+            animation-delay: 2s;
+        }
 
-    .input-group {
-        margin-bottom: 22px;
-    }
+        .orb-three {
+            width: 250px;
+            height: 250px;
+            background: #9c36bc;
+            top: 45%;
+            left: 45%;
+            opacity: 0.22;
+        }
 
-    label {
-        display: block;
-        margin-bottom: 9px;
-        font-size: 13px;
-    }
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(45px, 35px);
+            }
+        }
 
-    input {
-        width: 100%;
-        padding: 15px;
-        border: 1px solid rgba(255,255,255,.25);
-        border-radius: 12px;
-        outline: none;
-        background: rgba(255,255,255,.12);
-        color: white;
-        font-size: 14px;
-    }
-
-    input::placeholder {
-        color: #c0cce0;
-    }
-
-    input:focus {
-        border-color: #00d4ff;
-        box-shadow: 0 0 18px #00d4ff55;
-    }
-
-    button {
-        width: 100%;
-        padding: 16px;
-        margin-top: 8px;
-        border: none;
-        border-radius: 12px;
-        background: linear-gradient(110deg,#00c6ff,#6255ff,#b02cff);
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        letter-spacing: 1px;
-        cursor: pointer;
-        transition: .3s;
-    }
-
-    button:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 12px 30px #00c6ff66;
-    }
-
-    .footer {
-        text-align: center;
-        margin-top: 28px;
-        font-size: 12px;
-        color: #d0d9ec;
-    }
-
-    @media(max-width:450px) {
-        .login-card {
+        .login-container {
             width: 100%;
-            padding: 30px 25px;
+            max-width: 1050px;
+            min-height: 620px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            overflow: hidden;
+            backdrop-filter: blur(25px);
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.4);
+        }
+
+        .welcome-section {
+            padding: 65px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(
+                145deg,
+                rgba(80, 65, 210, 0.35),
+                rgba(8, 127, 189, 0.12)
+            );
+        }
+
+        .brand {
+            font-family: 'Outfit', sans-serif;
+            font-size: 23px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .brand span {
+            color: #76d7ff;
+        }
+
+        .welcome-content {
+            margin-top: 65px;
+        }
+
+        .welcome-content .tag {
+            display: inline-block;
+            padding: 9px 16px;
+            border-radius: 30px;
+            background: rgba(255,255,255,0.12);
+            color: #a8e6ff;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .welcome-content h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 49px;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .welcome-content h1 span {
+            color: #76d7ff;
+        }
+
+        .welcome-content p {
+            color: #c4cce3;
+            line-height: 1.8;
+            font-size: 15px;
+            max-width: 370px;
+        }
+
+        .illustration {
+            margin-top: 35px;
+            font-size: 115px;
+            text-align: center;
+            filter: drop-shadow(0 15px 20px rgba(0,0,0,0.3));
+        }
+
+        .welcome-footer {
+            color: #aab4d0;
+            font-size: 12px;
+        }
+
+        .form-section {
+            padding: 65px 55px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: rgba(8, 13, 32, 0.35);
+        }
+
+        .form-heading {
+            margin-bottom: 35px;
+        }
+
+        .form-heading .small-title {
+            color: #76d7ff;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 14px;
+        }
+
+        .form-heading h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .form-heading p {
+            color: #aab4d0;
+            font-size: 14px;
+        }
+
+        .error-message {
+            background: rgba(255, 70, 90, 0.15);
+            border: 1px solid rgba(255, 70, 90, 0.5);
+            color: #ff9da8;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .success-message {
+            background: rgba(40, 200, 130, 0.15);
+            border: 1px solid rgba(40, 200, 130, 0.5);
+            color: #8df0bf;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .input-group {
+            margin-bottom: 23px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #e4e9fa;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 16px 17px;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            color: white;
+            outline: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .input-wrapper input::placeholder {
+            color: #8994b2;
+        }
+
+        .input-wrapper input:focus {
+            border-color: #76d7ff;
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 0 3px rgba(118,215,255,0.1);
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #76d7ff;
+            font-size: 12px;
+            font-weight: 700;
+            background: none;
+            border: none;
+        }
+
+        .options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+            font-size: 12px;
+        }
+
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #bac4dc;
+        }
+
+        .remember input {
+            accent-color: #39bdf0;
+        }
+
+        .options a {
+            color: #76d7ff;
+            text-decoration: none;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 17px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(110deg, #6555ec, #14a6d8);
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 10px 25px rgba(38, 123, 220, 0.25);
+        }
+
+        .login-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(38, 123, 220, 0.4);
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 35px;
+            color: #9da9c5;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .bottom-text span {
+            color: #76d7ff;
+            font-weight: 700;
+        }
+
+        @media(max-width: 800px) {
+            body {
+                padding: 15px;
+            }
+
+            .login-container {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .welcome-section {
+                padding: 35px;
+                min-height: 320px;
+            }
+
+            .welcome-content {
+                margin-top: 35px;
+            }
+
+            .welcome-content h1 {
+                font-size: 35px;
+            }
+
+            .illustration {
+                font-size: 65px;
+                margin-top: 15px;
+            }
+
+            .welcome-footer {
+                margin-top: 20px;
+            }
+
+            .form-section {
+                padding: 40px 30px;
+            }
+        }
+
+        @media(max-width: 400px) {
+            .form-heading h2 {
+                font-size: 29px;
+            }
+
+            .options {
+                font-size: 11px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="orb orb-one"></div>
+    <div class="orb orb-two"></div>
+    <div class="orb orb-three"></div>
+</div>
+
+<div class="login-container">
+
+    <section class="welcome-section">
+
+        <div class="brand">
+            STUDENT<span>SPACE.</span>
+        </div>
+
+        <div class="welcome-content">
+
+            <div class="tag">YOUR FUTURE STARTS HERE</div>
+
+            <h1>
+                Learn Today.<br>
+                <span>Lead Tomorrow.</span>
+            </h1>
+
+            <p>
+                Your learning journey deserves a better beginning.
+                Sign in to access your student portal and move
+                closer to your dreams.
+            </p>
+
+            <div class="illustration">🎓</div>
+
+        </div>
+
+        <div class="welcome-footer">
+            © 2026 StudentSpace. All rights reserved.
+        </div>
+
+    </section>
+
+
+    <section class="form-section">
+
+        <div class="form-heading">
+
+            <div class="small-title">STUDENT PORTAL</div>
+
+            <h2>Welcome Back!</h2>
+
+            <p>Enter your details to access your account.</p>
+
+        </div>
+
+
+        <div th:if="${param.error}" class="error-message">
+            Invalid username or password. Please try again.
+        </div>
+
+        <div th:if="${param.logout}" class="success-message">
+            You have successfully logged out.
+        </div>
+
+
+        <form th:action="@{/login}" method="post">
+
+            <div class="input-group">
+
+                <label for="username">Username</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="text"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required>
+
+                </div>
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="password">Password</label>
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required>
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        onclick="togglePassword()">
+                        SHOW
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="options">
+
+                <label class="remember">
+                    <input type="checkbox" name="remember-me">
+                    Remember me
+                </label>
+
+                <a href="#">Need help?</a>
+
+            </div>
+
+
+            <button type="submit" class="login-button">
+                SIGN IN →
+            </button>
+
+        </form>
+
+
+        <div class="bottom-text">
+            Secure Student Access<br>
+            <span>Designed for your success.</span>
+        </div>
+
+    </section>
+
+</div>
+
+
+<script>
+    function togglePassword() {
+
+        const password = document.getElementById("password");
+        const button = document.querySelector(".toggle-password");
+
+        if (password.type === "password") {
+            password.type = "text";
+            button.textContent = "HIDE";
+        } else {
+            password.type = "password";
+            button.textContent = "SHOW";
         }
     }
-</style>
-```
+</script>
 
-\</head>
-
-\<body>
-
-\<div class="login-card">
-
-```
-<div class="logo">🎓</div>
-
-<h1>Welcome Back</h1>
-
-<p class="subtitle">Your Future Starts Here</p>
-
-<form th:action="@{/login}" method="post">
-
-    <div class="input-group">
-        <label for="username">Username</label>
-        <input type="text"
-               id="username"
-               name="username"
-               placeholder="Enter your username"
-               required>
-    </div>
-
-    <div class="input-group">
-        <label for="password">Password</label>
-        <input type="password"
-               id="password"
-               name="password"
-               placeholder="Enter your password"
-               required>
-    </div>
-
-    <button type="submit">Click TO Login→</button>
-
-</form>
-
-<div class="footer">
-    © 2026 Student Login System | All Rights Reserved
-</div>
-```
-
-\</div>
-
-\</body>
-\</html>
+</body>
+</html>
