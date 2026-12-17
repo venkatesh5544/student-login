@@ -50,4 +50,18 @@ pipeline {
             echo 'BUILD OR DEPLOYMENT FAILED!'
         }
     }
+
+
+            stage('Health Check') {
+            steps {
+                echo 'Checking Student Login application health'
+                bat '''
+                    curl.exe -f -L --silent --show-error ^
+                    --retry 10 --retry-delay 3 --retry-connrefused ^
+                    "http://localhost:2028/student-login-0.0.1-SNAPSHOT/login" ^
+                    -o NUL
+                '''
+                echo 'HEALTH CHECK PASSED!'
+            }
+        }
 }
