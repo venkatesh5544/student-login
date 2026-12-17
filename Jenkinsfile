@@ -25,34 +25,22 @@ pipeline {
         }
 
         stage('Deploy to Tomcat 2028') {
-    steps {
-        withCredentials([usernamePassword(
-            credentialsId: 'tomcat102-credentials',
-            usernameVariable: 'TOMCAT_USER',
-            passwordVariable: 'TOMCAT_PASS'
-        )]) {
-            bat '''
-                curl.exe -f -u "%TOMCAT_USER%:%TOMCAT_PASS%" ^
-                -T target/student-login-0.0.1-SNAPSHOT.war ^
-                "http://localhost:2028/manager/text/deploy?path=/student-login-0.0.1-SNAPSHOT&update=true"
-            '''
-        }
-    }
-}
-    }
-
-    post {
-        success {
-            echo 'BUILD AND DEPLOYMENT SUCCESSFUL!'
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'tomcat102-credentials',
+                    usernameVariable: 'TOMCAT_USER',
+                    passwordVariable: 'TOMCAT_PASS'
+                )]) {
+                    bat '''
+                        curl.exe -f -u "%TOMCAT_USER%:%TOMCAT_PASS%" ^
+                        -T target/student-login-0.0.1-SNAPSHOT.war ^
+                        "http://localhost:2028/manager/text/deploy?path=/student-login-0.0.1-SNAPSHOT&update=true"
+                    '''
+                }
+            }
         }
 
-        failure {
-            echo 'BUILD OR DEPLOYMENT FAILED!'
-        }
-    }
-
-
-            stage('Health Check') {
+        stage('Health Check') {
             steps {
                 echo 'Checking Student Login application health'
                 bat '''
@@ -64,4 +52,15 @@ pipeline {
                 echo 'HEALTH CHECK PASSED!'
             }
         }
+    }
+
+    post {
+        success {
+            echo 'BUILD, DEPLOYMENT AND HEALTH CHECK SUCCESSFUL!'
+        }
+
+        failure {
+            echo 'BUILD OR DEPLOYMENT FAILED!'
+        }
+    }
 }
