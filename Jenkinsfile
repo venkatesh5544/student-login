@@ -13,7 +13,7 @@ pipeline {
         stage('Build and Test') {
             steps {
                 echo 'Building Student Login application'
-                bat 'mvn clean verify'
+                sh 'mvn clean verify'
             }
         }
 
@@ -31,9 +31,9 @@ pipeline {
                     usernameVariable: 'TOMCAT_USER',
                     passwordVariable: 'TOMCAT_PASS'
                 )]) {
-                    bat '''
-                        curl.exe -f -u "%TOMCAT_USER%:%TOMCAT_PASS%" ^
-                        -T target/student-login-0.0.1-SNAPSHOT.war ^
+                    sh '''
+                        curl -f -u "$TOMCAT_USER:$TOMCAT_PASS" \
+                        -T target/student-login-0.0.1-SNAPSHOT.war \
                         "http://localhost:2028/manager/text/deploy?path=/student-login-0.0.1-SNAPSHOT&update=true"
                     '''
                 }
@@ -43,12 +43,14 @@ pipeline {
         stage('Health Check') {
             steps {
                 echo 'Checking Student Login application health'
-                bat '''
-                    curl.exe -f -L --silent --show-error ^
-                    --retry 10 --retry-delay 3 --retry-connrefused ^
-                    "http://localhost:2028/student-login-0.0.1-SNAPSHOT/login" ^
-                    -o NUL
+
+                sh '''
+                    curl -f -L --silent --show-error \
+                    --retry 10 --retry-delay 3 --retry-connrefused \
+                    "http://localhost:2028/student-login-0.0.1-SNAPSHOT/login" \
+                    -o /dev/null
                 '''
+
                 echo 'HEALTH CHECK PASSED!'
             }
         }
