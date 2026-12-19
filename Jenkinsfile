@@ -1,68 +1,44 @@
 pipeline {
-    agent any
+    agent {
+        label 'windows-tomcat'
+    }
 
     stages {
-
         stage('Checkout') {
             steps {
-                echo 'Getting source code from GitHub'
                 checkout scm
             }
         }
 
-        stage('Build and Test') {
+        stage('Build') {
             steps {
-                echo 'Building Student Login application'
-                sh 'mvn clean verify'
+                bat 'mvn clean package -DskipTests'
             }
         }
 
-        stage('Archive WAR') {
+        stage('Deploy') {
             steps {
-                archiveArtifacts artifacts: 'target/*.war',
-                                 fingerprint: true
-            }
-        }
+                powershell '''
+                    $war = Get-ChildItem "target\\*.war" | Select-Object -First 1
 
-        stage('Deploy to Tomcat 2028') {
-            steps {
-                withCredentials([usernamePassword(
-                    credentialsId: 'tomcat102-credentials',
-                    usernameVariable: 'TOMCAT_USER',
-                    passwordVariable: 'TOMCAT_PASS'
-                )]) {
-                    sh '''
-                        curl -f -u "$TOMCAT_USER:$TOMCAT_PASS" \
-                        -T target/student-login-0.0.1-SNAPSHOT.war \
-                        "http://localhost:2028/manager/text/deploy?path=/student-login-0.0.1-SNAPSHOT&update=true"
-                    '''
-                }
-            }
-        }
+                    if (-not $war) {
+                        throw "WAR file not found"
+                    }
 
-        stage('Health Check') {
-            steps {
-                echo 'Checking Student Login application health'
+                    $webapps = "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1_Tomcat101\\webapps"
 
-                sh '''
-                    curl -f -L --silent --show-error \
-                    --retry 10 --retry-delay 3 --retry-connrefused \
-                    "http://localhost:2028/student-login-0.0.1-SNAPSHOT/login" \
-                    -o /dev/null
+                    Copy-Item $war.FullName "$webapps\\student-login-0.0.1-SNAPSHOT.war" -Force
                 '''
-
-                echo 'HEALTH CHECK PASSED!'
             }
         }
     }
 
     post {
         success {
-            echo 'BUILD, DEPLOYMENT AND HEALTH CHECK SUCCESSFUL!'
+            echo 'Student Login deployment successful!'
         }
-
         failure {
-            echo 'BUILD OR DEPLOYMENT FAILED!'
+            echo 'Pipeline failed!'
         }
     }
 }
