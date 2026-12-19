@@ -17,29 +17,28 @@ pipeline {
             }
         }
 
-        stage('Deploy') {
+        stage('Deploy to AWS EC2') {
             steps {
-                bat '''
-                    if not exist "target\\student-login-0.0.1-SNAPSHOT.war" (
-                        echo WAR file not found!
-                        exit /b 1
-                    )
+                sshagent(credentials: ['ec2-tomcat-ssh']) {
+                    bat '''
+                        scp -o StrictHostKeyChecking=no target\\student-login-0.0.1-SNAPSHOT.war ec2-user@3.107.79.108:/home/ec2-user/deploy/
 
-                    copy /Y "target\\student-login-0.0.1-SNAPSHOT.war" "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1_Tomcat101\\webapps\\student-login-0.0.1-SNAPSHOT.war"
+                        ssh -o StrictHostKeyChecking=no ec2-user@3.107.79.108 "sudo cp /home/ec2-user/deploy/student-login-0.0.1-SNAPSHOT.war /var/lib/tomcat10/webapps/"
 
-                    if errorlevel 1 exit /b 1
-                '''
+                        ssh -o StrictHostKeyChecking=no ec2-user@3.107.79.108 "sudo systemctl restart tomcat10"
+                    '''
+                }
             }
         }
     }
 
     post {
         success {
-            echo 'Student Login deployment successful!'
+            echo 'Student Login deployed successfully to AWS EC2 Tomcat!'
         }
 
         failure {
-            echo 'Pipeline failed!'
+            echo 'AWS EC2 deployment failed!'
         }
     }
 }
