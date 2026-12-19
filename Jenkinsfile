@@ -4,6 +4,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -18,16 +19,15 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                powershell '''
-                    $war = Get-ChildItem "target\\*.war" | Select-Object -First 1
+                bat '''
+                    if not exist "target\\student-login-0.0.1-SNAPSHOT.war" (
+                        echo WAR file not found!
+                        exit /b 1
+                    )
 
-                    if (-not $war) {
-                        throw "WAR file not found"
-                    }
+                    copy /Y "target\\student-login-0.0.1-SNAPSHOT.war" "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1_Tomcat101\\webapps\\student-login-0.0.1-SNAPSHOT.war"
 
-                    $webapps = "C:\\Program Files\\Apache Software Foundation\\Tomcat 10.1_Tomcat101\\webapps"
-
-                    Copy-Item $war.FullName "$webapps\\student-login-0.0.1-SNAPSHOT.war" -Force
+                    if errorlevel 1 exit /b 1
                 '''
             }
         }
@@ -37,6 +37,7 @@ pipeline {
         success {
             echo 'Student Login deployment successful!'
         }
+
         failure {
             echo 'Pipeline failed!'
         }
