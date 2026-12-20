@@ -1,7 +1,5 @@
 pipeline {
-    agent {
-        label 'windows-tomcat'
-    }
+    agent any
 
     parameters {
         choice(
